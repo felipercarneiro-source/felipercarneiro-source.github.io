@@ -142,6 +142,27 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .combo{font-size:11px;font-weight:700;color:var(--brass);background:var(--brass-soft);padding:2px 7px;border-radius:6px;margin-left:6px;white-space:nowrap}
 .foot{max-width:1180px;margin:0 auto;padding-block:18px 36px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
 .foot p{margin:0 0 6px;max-width:90ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pills button{border:1.5px solid var(--line);background:var(--surface);border-radius:20px;padding:8px 14px;font-weight:600;font-size:13.5px;color:var(--ink-2)}
+.pills button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.inv{border:1.5px solid var(--brass);background:var(--brass-soft);border-radius:var(--r);margin:4px 0 14px}
+.inv > summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.inv > summary::-webkit-details-marker{display:none}
+.inv > summary b{display:block;font-size:14.5px;color:var(--ink)}
+.inv > summary span{font-size:12.5px;color:var(--ink-2)}
+.inv > summary i{font-style:normal;margin-left:auto;font-weight:700;color:var(--brass);font-size:12px;white-space:nowrap;padding-top:2px}
+.inv[open] > summary i{visibility:hidden}
+.inv-body{padding:0 14px 14px}
+.inv-rows{display:grid;gap:6px;margin:4px 0 8px}
+.inv-rows div{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.inv-rows div:last-child{border-bottom:0;font-weight:700}
+.inv-rows b{font-family:var(--mono);font-weight:600}
+.ways{display:grid;gap:8px;margin:4px 0 18px}
+.ways h3{font-size:18px;margin:0 0 4px}
+.ways details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:11px 14px}
+.ways summary{cursor:pointer;font-weight:700;font-size:14px}
+.ways summary span{font-weight:500;color:var(--muted);font-size:12.5px;display:block}
+.ways details p{margin:8px 0 0;font-size:13px;color:var(--ink-2)}
 </style>
 <script src="config.js"></script>
 </head><body>
@@ -162,12 +183,18 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         <div><i>2</i><div><b>Custo menor que o do banco</b><span>Mostramos o custo efetivo ao ano lado a lado com um financiamento tradicional.</span></div></div>
         <div><i>3</i><div><b>Tudo em contrato</b><span>Nenhum pagamento antes do contrato. A transferência é feita pela administradora, depois da análise de crédito.</span></div></div>
       </div>
+      <div class="ways">
+        <h3>3 jeitos de usar o consórcio</h3>
+        <details><summary>Comprar já<span>Carta contemplada: o crédito sai na hora</span></summary><p>Você paga uma entrada, assume as parcelas e compra o bem à vista, sem esperar sorteio nem banco.</p></details>
+        <details><summary>Planejar com parcela menor<span>Cota nova: sem juros, só taxa de administração</span></summary><p>Você entra num grupo e recebe o crédito por sorteio ou lance. Ideal para quem pode esperar e quer pagar menos por mês.</p></details>
+        <details><summary>Comprar sem tirar seu dinheiro da aplicação<span>Para quem já tem patrimônio</span></summary><p>Em vez de pagar à vista, você usa parte do dinheiro como lance e deixa o resto rendendo. Se o imóvel for para alugar, o aluguel ajuda a pagar a parcela. O lance aumenta a chance de contemplação, mas não a garante.</p></details>
+      </div>
     </div>
   </section>
 </main>
 <footer class="foot">
   <p><b data-empresa>MGG Negócios</b><span id="cnpj"></span></p>
-  <p>As condições são estruturadas com cartas de crédito de consórcio já contempladas, adquiridas no mercado secundário. Todos os detalhes, inclusive o contrato, são apresentados por um especialista antes de qualquer compromisso. Valores de referência, sujeitos a análise de crédito e à disponibilidade.</p>
+  <p>As condições são estruturadas com cartas de crédito de consórcio: cotas já contempladas, adquiridas no mercado secundário, e cotas novas, contempladas por sorteio ou lance, sem garantia de data. Todos os detalhes, inclusive o contrato, são apresentados por um especialista antes de qualquer compromisso. Valores de referência, sujeitos a análise de crédito e à disponibilidade.</p>
   <p>Seus dados são usados apenas para apresentar condições de compra e entrar em contato, conforme a LGPD.</p>
 </footer>
 <div class="toast" id="toast"></div>
@@ -187,6 +214,17 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 const PUBLICO_MIN = { imovel: 500000, auto: 150000 };   // público-alvo
 const LIMITE_SEM_AUMENTO = 3000000;                       // acima disso: pedir aumento de limite
 function cfg(){ return { renda:1/3, tmin:0.03, tmax:0.04, ehi:0.45, elo:0.30, finI:0.12, finA:0.24 }; }
+// cota nova (referência provisória até a tabela da Embracon): taxa de adm total, prazo, aluguel e CDI líquido ao mês
+const NOVA = { adm:0.20, prazoI:200, prazoA:80, aluguel:0.0045, cdi:0.008, lance:0.5 };
+function investor(p){
+  const im = p.cat==='imovel', n = im ? NOVA.prazoI : NOVA.prazoA, V = p.valor, E = p.entrada;
+  const total = V*(1+NOVA.adm), cheia = total/n;
+  const L = Math.min(E, V*NOVA.lance), pos = Math.max(0, (total - cheia - L)/(n-1));
+  const aplic = Math.max(0, E - L), rend = aplic*NOVA.cdi;
+  const aluguel = (im && p.obj==='investir') ? V*NOVA.aluguel : 0;
+  const vista = E >= V ? { aplic: E - V, mensal: aluguel + (E-V)*NOVA.cdi } : null;
+  return { im, n, cheia, L, pos, aplic, rend, aluguel, mensal: aluguel - pos + rend, vista, lanceFraco: L < V*0.25 };
+}
 // taxa MGG: entrada baixa em relação à carta = taxa maior (faixas provisórias)
 function taxaFor(ratio, c){
   if(ratio >= c.ehi) return c.tmin;
@@ -262,7 +300,7 @@ function financing(p, c){
 const ICON_HOUSE = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 15 16 5l12 10"/><path d="M7 13v13h18V13"/><path d="M13 26v-7h6v7"/></svg>';
 const ICON_CAR = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 20v-4l3-6h16l3 6v4z"/><path d="M5 20v4h4v-4M23 20v4h4v-4"/><circle cx="10" cy="17" r="1.2" fill="currentColor"/><circle cx="22" cy="17" r="1.2" fill="currentColor"/></svg>';
 const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>';
-const S = { step:0, cat:'imovel', valor:900000, entrada:420000, renda:28000, prazo:'ja', comprador:'pf', restricao:'nao', nome:'', fone:'', email:'', cpf:'', lgpd:false };
+const S = { step:0, obj:'usar', cat:'imovel', valor:900000, entrada:420000, renda:28000, prazo:'ja', comprador:'pf', restricao:'nao', nome:'', fone:'', email:'', cpf:'', lgpd:false };
 const stepsBar = n => '<div class="steps">'+[0,1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')+'</div>';
 
 function optCard(x, label){
@@ -282,7 +320,10 @@ function renderFlow(){
         <button class="choice" id="chI" aria-pressed="${S.cat==='imovel'}">${ICON_HOUSE}<b>Casa ou apartamento</b><span>Imóveis a partir de R$ 500 mil</span></button>
         <button class="choice" id="chA" aria-pressed="${S.cat==='auto'}">${ICON_CAR}<b>Carro, moto ou caminhão</b><span>Veículos a partir de R$ 150 mil</span></button>
       </div>
+      <div class="pills" role="group" aria-label="Objetivo"><button id="oU" aria-pressed="${S.obj==='usar'}">Para morar ou usar</button><button id="oI" aria-pressed="${S.obj==='investir'}">Para investir</button></div>
       <div style="margin-top:16px"><button class="btn btn-main" id="next">Continuar</button></div>`;
+    $('oU').onclick=()=>{S.obj='usar';renderFlow();};
+    $('oI').onclick=()=>{S.obj='investir';renderFlow();};
     $('chI').onclick=()=>{S.cat='imovel'; if(S.valor<500000){S.valor=900000;S.entrada=420000;} renderFlow();};
     $('chA').onclick=()=>{S.cat='auto'; if(S.valor>800000){S.valor=250000;S.entrada=110000;} renderFlow();};
     $('next').onclick=()=>{S.step=1;renderFlow();};
@@ -334,6 +375,7 @@ function renderFlow(){
       ${b ? `<div class="compare">
         <div class="${better?'win':''}"><span>Custo efetivo desta condição</span><b>${pct(b.cet)} a.a.</b></div>
         <div class="${better?'':'win'}"><span>Financiamento bancário (referência)</span><b>${pct(fin.annual)} a.a.</b></div></div>` : ''}
+      ${invBlock()}
       <button class="btn btn-main" id="next">Quero receber a proposta</button>
       <button class="btn btn-ghost" style="width:100%;margin-top:8px" id="back">Refazer simulação</button>
       <p class="fine">Valores de referência, sujeitos a análise de crédito e à disponibilidade da condição. Um especialista apresenta todos os detalhes e o contrato antes de qualquer compromisso. Financiamento bancário de referência: ${pct(fin.annual)} ao ano em ${fin.n} meses.</p>`;
@@ -374,6 +416,22 @@ function renderFlow(){
     $('again').onclick=()=>{Object.assign(S,{step:0,nome:'',fone:'',email:'',cpf:'',lgpd:false});renderFlow();};
   }
 }
+function invBlock(){
+  const x = investor(S); if(S.entrada < S.valor*0.1) return '';
+  const open = S.obj==='investir' ? ' open' : '';
+  const rows = [
+    ['Lance com parte do seu dinheiro', brl(x.L)],
+    ['Continua aplicado, rendendo', brl(x.aplic)],
+    ['Parcela depois do lance', '~'+brl(x.pos)+'/mês'],
+    ['Rendimento do que ficou aplicado', '+'+brl(x.rend)+'/mês'],
+  ];
+  if(x.aluguel) rows.push(['Aluguel estimado do imóvel', '+'+brl(x.aluguel)+'/mês']);
+  rows.push(x.aluguel ? [x.mensal>=0 ? 'Sobra por mês' : 'Você completa por mês', brl(Math.abs(x.mensal))+'/mês'] : ['Parcela, descontado o rendimento', brl(Math.max(0,x.pos - x.rend))+'/mês']);
+  const vs = x.vista ? `<p class="fine">Comprando à vista, você tiraria ${brl(S.valor)} da aplicação${x.aluguel?` e receberia ${brl(x.vista.mensal)} por mês`:''}. Aqui, ${brl(x.aplic)} continuam com você.</p>` : '';
+  return `<details class="inv"${open}><summary><div><b>Outro jeito: compre sem tirar seu dinheiro da aplicação</b><span>Use parte como lance numa cota nova e deixe o resto rendendo.</span></div><i>Ver conta</i></summary>
+    <div class="inv-body"><div class="inv-rows">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>${vs}
+    <p class="fine">Como funciona: o dinheiro do consórcio custa a taxa de administração e a correção anual; aplicado, ele rende o CDI. Enquanto render mais do que custa, sobra a diferença. ${x.lanceFraco?'Com um lance baixo, a contemplação tende a demorar. ':''}O lance aumenta a chance de contemplação, mas não a garante; até lá, a parcela é de ~${brl(x.cheia)}. Valores de referência, sujeitos à tabela do grupo.</p></div></details>`;
+}
 function bindMoney(id, set){
   const el=$(id);
   el.addEventListener('input',()=>{ const v=parseMoney(el.value); set(v); el.value=fmtMoneyInput(v); });
@@ -389,7 +447,7 @@ function sendLead(){
   const b = bestOf();
   const lead = { criadoEm:new Date().toISOString(), nome:S.nome, whatsapp:S.fone, email:S.email, cpf_cnpj:S.cpf,
     bem:S.cat==='imovel'?'Imóvel':'Veículo', valor:S.valor, entrada:S.entrada, renda:S.renda,
-    comprador:S.comprador, restricao:S.restricao, prazo:S.prazo,
+    comprador:S.comprador, restricao:S.restricao, prazo:S.prazo, objetivo:S.obj,
     condicoes: b ? (match(S,cfg()).fits.length) : 0,
     credito_sugerido: b?Math.round(b.cr):'', entrada_sugerida: b?Math.round(b.ent):'', parcela_inicial: b?Math.round(b.p0):'',
     prazo_meses: b?Math.round(b.prazo):'', cet_aa: b?Number((b.cet*100).toFixed(2)):'', ...UTM, pagina: location.href };
@@ -404,7 +462,7 @@ function sendLead(){
 function waLink(){
   const n=(CFG.whatsapp||'').replace(/\D/g,''); if(!n) return '';
   const b=bestOf(); const bem=S.cat==='imovel'?'um imóvel':'um veículo';
-  const t=`Olá! Sou ${S.nome}. Fiz a simulação para ${bem} de ${brl(S.valor)}, com ${brl(S.entrada)} de entrada${b?`. Condição sugerida: crédito de ${brl(b.cr)} e parcela inicial de ${brl(b.p0)}`:''}. Quero receber a proposta.`;
+  const t=`Olá! Sou ${S.nome}. Fiz a simulação para ${bem} de ${brl(S.valor)}, com ${brl(S.entrada)} de entrada${b?`. Condição sugerida: crédito de ${brl(b.cr)} e parcela inicial de ${brl(b.p0)}`:''}${S.obj==='investir'?'. Objetivo: investir':''}. Quero receber a proposta.`;
   return `https://wa.me/${n}?text=${encodeURIComponent(t)}`;
 }
 function loadPixel(id){
