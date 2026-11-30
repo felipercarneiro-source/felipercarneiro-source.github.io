@@ -219,7 +219,7 @@ const NOVA = { adm:0.20, prazoI:200, prazoA:80, aluguel:0.0045, cdi:0.008, lance
 function investor(p){
   const im = p.cat==='imovel', n = im ? NOVA.prazoI : NOVA.prazoA, V = p.valor, E = p.entrada;
   const total = V*(1+NOVA.adm), cheia = total/n;
-  const L = Math.min(E, V*NOVA.lance), pos = Math.max(0, (total - cheia - L)/(n-1));
+  const L = Math.min(E*0.6, V*NOVA.lance), pos = Math.max(0, (total - cheia - L)/(n-1));
   const aplic = Math.max(0, E - L), rend = aplic*NOVA.cdi;
   const aluguel = (im && p.obj==='investir') ? V*NOVA.aluguel : 0;
   const vista = E >= V ? { aplic: E - V, mensal: aluguel + (E-V)*NOVA.cdi } : null;
