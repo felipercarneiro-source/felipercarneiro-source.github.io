@@ -6,7 +6,7 @@
 <meta property="og:title" content="Lance Zero · Compre à vista, sem financiamento">
 <meta property="og:description" content="Simule em 1 minuto quanto você precisa de entrada e quanto pagaria por mês.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>[hidden]{display:none!important}body{margin:0}
 
 /* Layout: barra fixa com alternância Cliente/Bastidores; cliente = funil em coluna estreita tipo celular; bastidores = painel com pipeline de agentes, lista de leads e dossiê */
@@ -166,31 +166,51 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .ways summary span{font-weight:500;color:var(--muted);font-size:12.5px;display:block}
 .ways details p{margin:8px 0 0;font-size:13px;color:var(--ink-2)}
 </style>
-<script src="config.js"></script>
+<script>
+window.LZ_PRIVATE = /\/private(\/|$)/.test(location.pathname);
+document.documentElement.dataset.theme = window.LZ_PRIVATE ? 'light' : 'dark';
+if(window.LZ_PRIVATE) document.documentElement.classList.add('pv');
+</script>
+<style>
+:root.pv{--bg:#F6F3EC;--surface:#FFFFFF;--sunk:#EFEADF;--ink:#16202B;--ink-2:#46505B;--muted:#6E7680;--line:#E4DDCF;
+  --accent:#9C7A46;--accent-ink:#FFFFFF;--accent-soft:#F1E8D9;--accent-text:#7A5A2B;--brass:#1F3A5A;--brass-soft:#E7EDF4;color-scheme:light}
+:root.pv h1,:root.pv h2,:root.pv h3,:root.pv .q,:root.pv .cap .big{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:0}
+:root.pv .q{font-size:30px}
+:root.pv .hero h2{font-size:42px}
+:root.pv .cap{background:#16202B;color:#F6F3EC}
+:root.pv .mark{background:#16202B}
+:root.pv .btn-main{background:#16202B;color:#F6F3EC}
+:root.pv .phone{box-shadow:0 24px 60px -34px rgba(22,32,43,.45)}
+.swap{border:1.5px solid var(--accent);border-radius:var(--r);padding:13px 14px;margin:0 0 14px;background:var(--accent-soft)}
+.swap h3{font-size:17px;margin:0 0 6px}
+.swap .big{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--good)}
+</style>
+<script src="/chave-certa/config.js"></script>
 </head><body>
 <header class="bar"><div class="bar-in">
   <div class="brand">
     <div class="mark"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="14" fill="none" stroke="#FFFFFF" stroke-width="7"/><circle cx="22" cy="22" r="4.5" fill="#D88A3B"/></svg></div>
-    <div><b>LANCE ZERO<span style="color:var(--accent)">.</span></b><small data-empresa>MGG Negócios</small></div>
+    <div><b>LANCE ZERO<span style="color:var(--accent)">.</span></b><small><span data-empresa>MGG Negócios</span><span class="pv-tag"></span></small></div>
   </div>
 </div></header>
 <main class="wrap">
   <section class="client">
     <div class="phone"><div class="flow" id="flow"><p class="hint">Carregando o simulador…</p></div></div>
     <div class="hero aside">
-      <h2>Compre seu imóvel ou carro à vista, sem financiamento bancário.</h2>
-      <p>Responda três perguntas e veja na hora quanto precisa de entrada, quanto pagaria por mês e em quanto tempo. Sem cadastro para simular.</p>
+      <h2 id="heroT">Compre seu imóvel ou carro à vista, sem financiamento bancário.</h2>
+      <p id="heroP">Responda três perguntas e veja na hora quanto precisa de entrada, quanto pagaria por mês e em quanto tempo. Sem cadastro para simular.</p>
       <div class="trust">
         <div><i>1</i><div><b>Crédito já liberado</b><span>Você negocia com o vendedor como comprador à vista e escolhe o bem que quiser.</span></div></div>
         <div><i>2</i><div><b>Custo menor que o do banco</b><span>Mostramos o custo efetivo ao ano lado a lado com um financiamento tradicional.</span></div></div>
         <div><i>3</i><div><b>Tudo em contrato</b><span>Nenhum pagamento antes do contrato. A transferência é feita pela Embracon, a administradora, depois da análise de crédito.</span></div></div>
       </div>
       <div class="ways">
-        <h3>4 jeitos de usar o consórcio</h3>
+        <h3>5 jeitos de usar o consórcio</h3>
         <details><summary>Comprar já<span>Carta contemplada: o crédito sai na hora</span></summary><p>Você paga uma entrada, assume as parcelas e compra o bem à vista, sem esperar sorteio nem banco.</p></details>
         <details><summary>Planejar com parcela menor<span>Cota nova: sem juros, só taxa de administração</span></summary><p>Você entra num grupo e recebe o crédito por sorteio ou lance. Ideal para quem pode esperar e quer pagar menos por mês.</p></details>
-        <details><summary>Comprar sem tirar seu dinheiro da aplicação<span>Para quem já tem patrimônio</span></summary><p>Em vez de pagar à vista, você usa parte do dinheiro como lance e deixa o resto rendendo. Se o imóvel for para alugar, o aluguel ajuda a pagar a parcela. O lance aumenta a chance de contemplação, mas não a garante.</p></details>
+        <details><summary>Comprar sem tirar seu dinheiro da aplicação<span>Para quem já tem patrimônio</span></summary><p>Em vez de pagar à vista, você usa parte do dinheiro como lance e deixa o resto rendendo no CDI. Se o imóvel for para alugar, o aluguel ajuda a pagar a parcela. O lance aumenta a chance de contemplação, mas não a garante.</p></details>
         <details><summary>Construir patrimônio com alavanca<span>Você aporta uma fração e controla o crédito inteiro</span></summary><p>Consórcio bem estruturado não é poupança, é alavanca. Depois de contemplado, você tem 3 caminhos: <b>vender a carta</b> para quem precisa de crédito, <b>comprar um imóvel para alugar</b> e deixar o aluguel pagar as parcelas, ou <b>deixar o crédito aplicado</b> rendendo sobre o valor inteiro. A estratégia começa antes: na escolha do grupo e do plano.</p></details>
+        <details><summary>Trocar um financiamento caro<span>Quite o banco com uma carta e pague menos juros</span></summary><p>Se você já tem um financiamento, uma carta contemplada pode quitar o saldo no banco. Você passa a pagar parcelas do consórcio, sem os juros do financiamento. O simulador compara o quanto falta pagar hoje com o custo da carta.</p></details>
       </div>
     </div>
   </section>
@@ -304,7 +324,9 @@ function financing(p, c){
 const ICON_HOUSE = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 15 16 5l12 10"/><path d="M7 13v13h18V13"/><path d="M13 26v-7h6v7"/></svg>';
 const ICON_CAR = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 20v-4l3-6h16l3 6v4z"/><path d="M5 20v4h4v-4M23 20v4h4v-4"/><circle cx="10" cy="17" r="1.2" fill="currentColor"/><circle cx="22" cy="17" r="1.2" fill="currentColor"/></svg>';
 const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>';
-const S = { step:0, obj:'usar', cat:'imovel', valor:900000, entrada:420000, renda:28000, prazo:'ja', comprador:'pf', restricao:'nao', nome:'', fone:'', email:'', cpf:'', lgpd:false };
+const PV = !!window.LZ_PRIVATE;
+const MIN = PV ? { imovel:2000000, auto:500000 } : { imovel:500000, auto:150000 };
+const S = { step:0, obj: PV?'investir':'usar', cat:'imovel', valor: PV?3500000:900000, entrada: PV?1500000:420000, parcAt:0, jurosAt:12, mesesAt:240, renda:28000, prazo:'ja', comprador:'pf', restricao:'nao', nome:'', fone:'', email:'', cpf:'', lgpd:false };
 const stepsBar = n => '<div class="steps">'+[0,1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')+'</div>';
 
 function optCard(x, label){
@@ -321,16 +343,34 @@ function renderFlow(){
       <div class="q-eyebrow">Simulação gratuita · 1 minuto</div>
       <h1 class="q">O que você quer comprar?</h1>
       <div class="choices">
-        <button class="choice" id="chI" aria-pressed="${S.cat==='imovel'}">${ICON_HOUSE}<b>Casa ou apartamento</b><span>Imóveis a partir de R$ 500 mil</span></button>
-        <button class="choice" id="chA" aria-pressed="${S.cat==='auto'}">${ICON_CAR}<b>Carro, moto ou caminhão</b><span>Veículos a partir de R$ 150 mil</span></button>
+        <button class="choice" id="chI" aria-pressed="${S.cat==='imovel'}">${ICON_HOUSE}<b>Casa ou apartamento</b><span>Imóveis a partir de ${PV?'R$ 2 mi':'R$ 500 mil'}</span></button>
+        <button class="choice" id="chA" aria-pressed="${S.cat==='auto'}">${ICON_CAR}<b>${PV?'Carro de luxo ou esportivo':'Carro, moto ou caminhão'}</b><span>Veículos a partir de ${PV?'R$ 500 mil':'R$ 150 mil'}</span></button>
       </div>
-      <div class="pills" role="group" aria-label="Objetivo"><button id="oU" aria-pressed="${S.obj==='usar'}">Para morar ou usar</button><button id="oI" aria-pressed="${S.obj==='investir'}">Para investir</button></div>
+      <div class="pills" role="group" aria-label="Objetivo"><button id="oU" aria-pressed="${S.obj==='usar'}">Para morar ou usar</button><button id="oI" aria-pressed="${S.obj==='investir'}">Para investir</button><button id="oT" aria-pressed="${S.obj==='trocar'}">Trocar meu financiamento</button></div>
       <div style="margin-top:16px"><button class="btn btn-main" id="next">Continuar</button></div>`;
     $('oU').onclick=()=>{S.obj='usar';renderFlow();};
     $('oI').onclick=()=>{S.obj='investir';renderFlow();};
-    $('chI').onclick=()=>{S.cat='imovel'; if(S.valor<500000){S.valor=900000;S.entrada=420000;} renderFlow();};
-    $('chA').onclick=()=>{S.cat='auto'; if(S.valor>800000){S.valor=250000;S.entrada=110000;} renderFlow();};
+    $('oT').onclick=()=>{S.obj='trocar';renderFlow();};
+    $('chI').onclick=()=>{S.cat='imovel'; S.jurosAt=12; if(S.valor<MIN.imovel){S.valor=PV?3500000:900000;S.entrada=PV?1500000:420000;} renderFlow();};
+    $('chA').onclick=()=>{S.cat='auto'; S.jurosAt=24; if(PV || S.valor>800000){S.valor=PV?900000:250000;S.entrada=PV?400000:110000;} renderFlow();};
     $('next').onclick=()=>{S.step=1;renderFlow();};
+  } else if(S.step===1 && S.obj==='trocar'){
+    f.innerHTML = stepsBar(1)+`
+      <div class="q-eyebrow">Seu financiamento hoje</div>
+      <h1 class="q">Quanto falta pagar no banco?</h1>
+      <div class="field"><label for="iValor">Saldo devedor do financiamento</label><div class="money"><span>R$</span><input id="iValor" inputmode="numeric" value="${fmtMoneyInput(S.valor)}"></div><span class="hint">Está no extrato ou no app do banco.</span></div>
+      <div class="field"><label for="iParc">Parcela atual</label><div class="money"><span>R$</span><input id="iParc" inputmode="numeric" value="${fmtMoneyInput(S.parcAt)}"></div></div>
+      <div class="field"><label for="iMeses">Parcelas que faltam</label><div class="money"><span>nº</span><input id="iMeses" inputmode="numeric" value="${S.mesesAt||''}"></div></div>
+      <div class="field"><label for="iJur">Juros do financiamento ao ano</label><div class="money"><span>%</span><input id="iJur" inputmode="decimal" value="${String(S.jurosAt).replace('.',',')}"></div></div>
+      <div class="field"><label for="iEnt">Quanto você tem disponível hoje?</label><div class="money"><span>R$</span><input id="iEnt" inputmode="numeric" value="${fmtMoneyInput(S.entrada)}"></div><span class="hint">Usado como entrada da carta.</span></div>
+      <div class="row-btns"><button class="btn btn-ghost" id="back">Voltar</button><button class="btn btn-main" id="next">Continuar</button></div>`;
+    bindMoney('iValor', v=>S.valor=v); bindMoney('iEnt', v=>S.entrada=v); bindMoney('iParc', v=>S.parcAt=v);
+    $('iMeses').oninput=e=>{S.mesesAt=parseInt(e.target.value.replace(/\D/g,''))||0;};
+    $('iJur').oninput=e=>{S.jurosAt=parseFloat(e.target.value.replace(',','.'))||0;};
+    $('back').onclick=()=>{S.step=0;renderFlow();};
+    $('next').onclick=()=>{ if(S.valor<10000){toast('Informe o saldo devedor');return;}
+      if(!S.parcAt && S.mesesAt){ const i=Math.pow(1+S.jurosAt/100,1/12)-1; S.parcAt=Math.round(S.valor*i/(1-Math.pow(1+i,-S.mesesAt))); }
+      S.step=2;renderFlow();};
   } else if(S.step===1){
     const bem = S.cat==='imovel'?'o imóvel':'o veículo';
     f.innerHTML = stepsBar(1)+`
@@ -373,14 +413,14 @@ function renderFlow(){
     const better = b && b.cet < fin.annual;
     f.innerHTML = stepsBar(3)+`
       <div class="q-eyebrow">Seus números</div>
-      <h1 class="q">${m.exact ? `Encontramos ${m.fits.length} ${m.fits.length===1?'condição':'condições'} para o seu ${bem}` : `Seu ${bem} é possível com um ajuste`}</h1>
+      <h1 class="q">${S.obj==='trocar' ? (b ? 'Seu financiamento pode sair mais barato' : 'Vamos estudar a troca do seu financiamento') : m.exact ? `Encontramos ${m.fits.length} ${m.fits.length===1?'condição':'condições'} para o seu ${bem}` : `Seu ${bem} é possível com um ajuste`}</h1>
       <div class="cap"><small>Parcela que cabe no orçamento</small><div class="big num">${brl(m.cap)}</div><p>${b ? `Crédito já liberado: você compra à vista o ${bem} que escolher. Cada R$ 1,00 de entrada compra ${alavR(b.alav)} em crédito.` : 'Ainda não temos uma condição nesse valor, mas um especialista monta uma alternativa.'}</p></div>
       ${opts}
       ${b ? `<div class="compare">
         <div class="${better?'win':''}"><span>Custo efetivo desta condição</span><b>${pct(b.cet)} a.a.</b></div>
         <div class="${better?'':'win'}"><span>Financiamento bancário (referência)</span><b>${pct(fin.annual)} a.a.</b></div></div>` : ''}
-      ${invBlock()}
-      ${levBlock()}
+      ${S.obj==='trocar' ? swapBlock(b) : invBlock()}
+      ${S.obj==='trocar' ? '' : levBlock()}
       <button class="btn btn-main" id="next">Quero receber a proposta</button>
       <button class="btn btn-ghost" style="width:100%;margin-top:8px" id="back">Refazer simulação</button>
       <p class="fine">Valores de referência, sujeitos a análise de crédito e à disponibilidade da condição. Um especialista apresenta todos os detalhes e o contrato antes de qualquer compromisso. Financiamento bancário de referência: ${pct(fin.annual)} ao ano em ${fin.n} meses.</p>`;
@@ -421,6 +461,24 @@ function renderFlow(){
     $('again').onclick=()=>{Object.assign(S,{step:0,nome:'',fone:'',email:'',cpf:'',lgpd:false});renderFlow();};
   }
 }
+function swapBlock(b){
+  if(!b) return '';
+  const n = S.mesesAt || 0, usado = b.ent + b.compl, i = Math.pow(1+S.jurosAt/100,1/12)-1;
+  const resto = Math.max(0, S.valor - usado), pmt2 = n && i>0 ? resto*i/(1-Math.pow(1+i,-n)) : 0;
+  const hoje = n ? usado + pmt2*n : 0;              // banco, usando o mesmo dinheiro para amortizar
+  const carta = usado + b.sd, econ = hoje - carta;
+  const rows = [
+    ['Banco: amortizando com o mesmo valor', hoje ? brl(hoje) : '—'],
+    ['Carta: entrada + parcelas', brl(carta)],
+    ['Juros do seu financiamento', pct(S.jurosAt/100)+' a.a.'],
+    ['Entrada da carta'+(b.compl>0?' + complemento':''), brl(usado)],
+    ['Custo efetivo da carta', pct(b.cet)+' a.a.'],
+  ];
+  return `<div class="swap"><h3>Trocando o banco pela carta</h3>
+    ${hoje && econ>0 ? `<div><span class="hint">Economia estimada</span><div class="big">${brl(econ)}</div></div>` : ''}
+    <div class="inv-rows">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+    <p class="fine">Comparação justa: o mesmo dinheiro da entrada amortizaria o banco. A carta de ${brl(b.cr)} quita o saldo, e o bem passa a ser garantia do consórcio. ${hoje && econ<=0 ? 'Neste caso a troca não compensa pelo custo total; um especialista avalia outras opções. ' : ''}Valores de referência, sujeitos à análise de crédito e à quitação junto ao banco.</p></div>`;
+}
 function levBlock(){
   const im = S.cat==='imovel', n = im ? NOVA.prazoI : NOVA.prazoA, V = S.valor;
   const cheia = V*(1+NOVA.adm)/n, meia = cheia/2, aporte = meia*36;
@@ -452,9 +510,10 @@ function invBlock(){
   ];
   if(x.aluguel) rows.push(['Aluguel estimado do imóvel', '+'+brl(x.aluguel)+'/mês']);
   rows.push(x.aluguel ? [x.mensal>=0 ? 'Sobra por mês' : 'Você completa por mês', brl(Math.abs(x.mensal))+'/mês'] : ['Parcela, descontado o rendimento', brl(Math.max(0,x.pos - x.rend))+'/mês']);
+  const cdiAll = `<p class="fine">Se deixasse os ${brl(S.entrada)} todos no CDI, renderiam cerca de ${brl(S.entrada*NOVA.cdi)} por mês. O consórcio faz sentido quando o dinheiro custa menos do que rende.</p>`;
   const vs = x.vista ? `<p class="fine">Comprando à vista, você tiraria ${brl(S.valor)} da aplicação${x.aluguel?` e receberia ${brl(x.vista.mensal)} por mês`:''}. Aqui, ${brl(x.aplic)} continuam com você.</p>` : '';
   return `<details class="inv"${open}><summary><div><b>Outro jeito: compre sem tirar seu dinheiro da aplicação</b><span>Use parte como lance numa cota nova e deixe o resto rendendo.</span></div><i>Ver conta</i></summary>
-    <div class="inv-body"><div class="inv-rows">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>${vs}
+    <div class="inv-body"><div class="inv-rows">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>${vs}${cdiAll}
     <p class="fine">Como funciona: o dinheiro do consórcio custa a taxa de administração e a correção anual; aplicado, ele rende o CDI. Enquanto render mais do que custa, sobra a diferença. ${x.lanceFraco?'Com um lance baixo, a contemplação tende a demorar. ':''}O lance aumenta a chance de contemplação, mas não a garante; até lá, a parcela é de ~${brl(x.cheia)}. Valores de referência, sujeitos à tabela do grupo.</p></div></details>`;
 }
 function bindMoney(id, set){
@@ -472,7 +531,7 @@ function sendLead(){
   const b = bestOf();
   const lead = { criadoEm:new Date().toISOString(), nome:S.nome, whatsapp:S.fone, email:S.email, cpf_cnpj:S.cpf,
     bem:S.cat==='imovel'?'Imóvel':'Veículo', valor:S.valor, entrada:S.entrada, renda:S.renda,
-    comprador:S.comprador, restricao:S.restricao, prazo:S.prazo, objetivo:S.obj,
+    comprador:S.comprador, restricao:S.restricao, prazo:S.prazo, objetivo:S.obj, linha: PV?'private':'lance-zero', parcela_atual:S.parcAt||'', juros_atual:S.jurosAt||'', meses_restantes:S.mesesAt||'',
     condicoes: b ? (match(S,cfg()).fits.length) : 0,
     credito_sugerido: b?Math.round(b.cr):'', entrada_sugerida: b?Math.round(b.ent):'', parcela_inicial: b?Math.round(b.p0):'',
     prazo_meses: b?Math.round(b.prazo):'', cet_aa: b?Number((b.cet*100).toFixed(2)):'', ...UTM, pagina: location.href };
@@ -487,7 +546,7 @@ function sendLead(){
 function waLink(){
   const n=(CFG.whatsapp||'').replace(/\D/g,''); if(!n) return '';
   const b=bestOf(); const bem=S.cat==='imovel'?'um imóvel':'um veículo';
-  const t=`Olá! Sou ${S.nome}. Fiz a simulação para ${bem} de ${brl(S.valor)}, com ${brl(S.entrada)} de entrada${b?`. Condição sugerida: crédito de ${brl(b.cr)} e parcela inicial de ${brl(b.p0)}`:''}${S.obj==='investir'?'. Objetivo: investir':''}. Quero receber a proposta.`;
+  const t=`Olá! Sou ${S.nome}. Fiz a simulação para ${bem} de ${brl(S.valor)}, com ${brl(S.entrada)} de entrada${b?`. Condição sugerida: crédito de ${brl(b.cr)} e parcela inicial de ${brl(b.p0)}`:''}${S.obj==='investir'?'. Objetivo: investir':''}${S.obj==='trocar'?`. Quero trocar meu financiamento: saldo de ${brl(S.valor)}, parcela de ${brl(S.parcAt)}, ${S.mesesAt} parcelas restantes, juros de ${S.jurosAt}% a.a.`:''}${PV?' (Lance Zero Private)':''}. Quero receber a proposta.`;
   return `https://wa.me/${n}?text=${encodeURIComponent(t)}`;
 }
 function loadPixel(id){
@@ -496,9 +555,10 @@ function loadPixel(id){
 }
 if(CFG.pixelId) loadPixel(CFG.pixelId);
 if(CFG.cnpj){ const el=$('cnpj'); if(el) el.textContent=' · CNPJ '+CFG.cnpj; }
+if(PV){ document.title='Lance Zero Private · Patrimônio com alavanca'; const t=document.getElementById('heroT'); if(t) t.textContent='Imóveis de alto padrão e carros de luxo, sem imobilizar seu patrimônio.'; const pp=document.getElementById('heroP'); if(pp) pp.textContent='Compre com uma carta de crédito e deixe seu dinheiro rendendo. Compare na hora: à vista, alavancado ou trocando um financiamento caro.'; document.querySelectorAll('.pv-tag').forEach(e=>e.textContent=' · Private'); }
 if(CFG.empresa){ document.querySelectorAll('[data-empresa]').forEach(el=>el.textContent=CFG.empresa); }
 let BASE = [];
-fetch('cartas.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ BASE=d; renderFlow(); }).catch(()=>{ $('flow').innerHTML='<p class="err">Não foi possível carregar as condições agora. Tente novamente em instantes.</p>'; });
+fetch('/chave-certa/cartas.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ BASE=d; renderFlow(); }).catch(()=>{ $('flow').innerHTML='<p class="err">Não foi possível carregar as condições agora. Tente novamente em instantes.</p>'; });
 
 </script>
 </body></html>
