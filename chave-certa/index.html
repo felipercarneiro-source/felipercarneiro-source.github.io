@@ -157,6 +157,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .inv-rows div{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px dashed var(--line);padding-bottom:5px}
 .inv-rows div:last-child{border-bottom:0;font-weight:700}
 .inv-rows b{font-family:var(--mono);font-weight:600}
+.inv-paths{display:grid;gap:8px;margin:10px 0 4px;font-size:13px;color:var(--ink-2)}
+.inv-paths b{color:var(--ink);font-family:var(--body);font-weight:700}
 .ways{display:grid;gap:8px;margin:4px 0 18px}
 .ways h3{font-size:18px;margin:0 0 4px}
 .ways details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:11px 14px}
@@ -184,10 +186,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         <div><i>3</i><div><b>Tudo em contrato</b><span>Nenhum pagamento antes do contrato. A transferência é feita pela Embracon, a administradora, depois da análise de crédito.</span></div></div>
       </div>
       <div class="ways">
-        <h3>3 jeitos de usar o consórcio</h3>
+        <h3>4 jeitos de usar o consórcio</h3>
         <details><summary>Comprar já<span>Carta contemplada: o crédito sai na hora</span></summary><p>Você paga uma entrada, assume as parcelas e compra o bem à vista, sem esperar sorteio nem banco.</p></details>
         <details><summary>Planejar com parcela menor<span>Cota nova: sem juros, só taxa de administração</span></summary><p>Você entra num grupo e recebe o crédito por sorteio ou lance. Ideal para quem pode esperar e quer pagar menos por mês.</p></details>
         <details><summary>Comprar sem tirar seu dinheiro da aplicação<span>Para quem já tem patrimônio</span></summary><p>Em vez de pagar à vista, você usa parte do dinheiro como lance e deixa o resto rendendo. Se o imóvel for para alugar, o aluguel ajuda a pagar a parcela. O lance aumenta a chance de contemplação, mas não a garante.</p></details>
+        <details><summary>Construir patrimônio com alavanca<span>Você aporta uma fração e controla o crédito inteiro</span></summary><p>Consórcio bem estruturado não é poupança, é alavanca. Depois de contemplado, você tem 3 caminhos: <b>vender a carta</b> para quem precisa de crédito, <b>comprar um imóvel para alugar</b> e deixar o aluguel pagar as parcelas, ou <b>deixar o crédito aplicado</b> rendendo sobre o valor inteiro. A estratégia começa antes: na escolha do grupo e do plano.</p></details>
       </div>
     </div>
   </section>
@@ -377,6 +380,7 @@ function renderFlow(){
         <div class="${better?'win':''}"><span>Custo efetivo desta condição</span><b>${pct(b.cet)} a.a.</b></div>
         <div class="${better?'':'win'}"><span>Financiamento bancário (referência)</span><b>${pct(fin.annual)} a.a.</b></div></div>` : ''}
       ${invBlock()}
+      ${levBlock()}
       <button class="btn btn-main" id="next">Quero receber a proposta</button>
       <button class="btn btn-ghost" style="width:100%;margin-top:8px" id="back">Refazer simulação</button>
       <p class="fine">Valores de referência, sujeitos a análise de crédito e à disponibilidade da condição. Um especialista apresenta todos os detalhes e o contrato antes de qualquer compromisso. Financiamento bancário de referência: ${pct(fin.annual)} ao ano em ${fin.n} meses.</p>`;
@@ -416,6 +420,26 @@ function renderFlow(){
       <button class="btn btn-ghost" style="width:100%;margin-top:8px" id="again">Fazer outra simulação</button></div>`;
     $('again').onclick=()=>{Object.assign(S,{step:0,nome:'',fone:'',email:'',cpf:'',lgpd:false});renderFlow();};
   }
+}
+function levBlock(){
+  const im = S.cat==='imovel', n = im ? NOVA.prazoI : NOVA.prazoA, V = S.valor;
+  const cheia = V*(1+NOVA.adm)/n, meia = cheia/2, aporte = meia*36;
+  const aluguel = im ? V*NOVA.aluguel : 0, rend = V*NOVA.cdi;
+  const open = S.obj==='investir' ? ' open' : '';
+  const rows = [
+    ['Carta de crédito', brl(V)],
+    ['Plano com meia parcela até a contemplação', '~'+brl(meia)+'/mês'],
+    ['Quanto você aportou em 3 anos', '~'+brl(aporte)],
+  ];
+  const paths = [
+    `<div><span><b>1. Vender a carta.</b> Quem precisa de crédito paga um ágio por carta contemplada, porque sai mais barato que o financiamento.</span></div>`,
+    im ? `<div><span><b>2. Comprar para alugar.</b> Aluguel estimado de ${brl(aluguel)}/mês contra parcela de ~${brl(cheia)}/mês, e o imóvel valoriza no seu nome.</span></div>` : '',
+    `<div><span><b>${im?'3':'2'}. Deixar o crédito aplicado.</b> Rende sobre ${brl(V)}, cerca de ${brl(rend)}/mês, mesmo tendo aportado ${brlK(aporte)}.</span></div>`
+  ].join('');
+  return `<details class="inv"${open}><summary><div><b>Estratégia: aporte uma fração, controle o crédito inteiro</b><span>O que dá para fazer depois de contemplado.</span></div><i>Ver caminhos</i></summary>
+    <div class="inv-body"><div class="inv-rows">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+    <div class="inv-paths">${paths}</div>
+    <p class="fine">Exemplo se a contemplação vier em 3 anos, por sorteio ou lance; ela pode vir antes ou depois. Com meia parcela, a diferença é paga depois, e as parcelas seguem corrigidas por índice. A escolha do grupo e do plano decide o resultado. Valores de referência.</p></div></details>`;
 }
 function invBlock(){
   const x = investor(S); if(S.entrada < S.valor*0.1) return '';
